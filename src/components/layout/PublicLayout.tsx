@@ -12,7 +12,8 @@ export function PublicLayout() {
   return (
     <>
       <AnimatedBackground />
-      <Footer />
+      {/* /demo se muestra dentro de otros sitios: sin pie fijo */}
+      {pathname !== '/demo' && <Footer />}
     </>
   );
 }

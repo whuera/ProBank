@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { HIGH_RISK_THRESHOLD, riskScore } from '@/lib/risk';
 import styles from './transferencias.module.css';
 
 type Step = 'form' | 'confirm' | 'token' | 'success';
@@ -14,7 +15,6 @@ interface RiskData {
 
 const QUICK_AMOUNTS = [50, 100, 200, 500];
 const TOKEN_LENGTH = 6;
-const HIGH_RISK_THRESHOLD = 0.5;
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat('es-HN', { style: 'currency', currency: 'USD' }).format(n);
@@ -50,7 +50,8 @@ export default function TransferenciasPage() {
     setStep('confirm');
   };
 
-  const callRiskApi = async (): Promise<RiskData> => {
+  /** Devuelve null si el modelo no respondió: sin evaluación no hay transferencia. */
+  const callRiskApi = async (): Promise<RiskData | null> => {
     const amt = parseFloat(amount);
     const now = new Date();
     try {
@@ -68,11 +69,13 @@ export default function TransferenciasPage() {
           account_balance: user.checkingBalance,
           transaction_date: now.toISOString(),
         }),
+        signal: AbortSignal.timeout(25_000),
       });
       const data = await res.json();
       const predicted = data.predicted_amount;
+      if (!res.ok || typeof predicted !== 'number') return null;
       const ratio = amt / Math.max(predicted, 1);
-      const score = Math.min(parseFloat(Math.max(0, 1 - 1 / ratio).toFixed(2)), 1);
+      const score = riskScore(amt, predicted);
 
       const factors: string[] = [];
       if (ratio > 2) factors.push('Monto muy por encima del promedio habitual de esta cuenta');
@@ -83,7 +86,7 @@ export default function TransferenciasPage() {
 
       return { score, predictedAmount: predicted, factors };
     } catch {
-      return { score: 0, predictedAmount: 0, factors: ['No se pudo evaluar el riesgo'] };
+      return null;
     }
   };
 
@@ -119,10 +122,15 @@ export default function TransferenciasPage() {
   };
 
   const handleConfirm = async () => {
+    setError(null);
     setIsLoading(true);
     const risk = await callRiskApi();
     setRiskData(risk);
     setIsLoading(false);
+    if (!risk) {
+      setError('No pudimos evaluar el riesgo, así que la transferencia no se hizo. Inténtalo de nuevo en unos segundos.');
+      return;
+    }
 
     if (risk.score >= HIGH_RISK_THRESHOLD) {
       // High risk — require token verification
@@ -308,8 +316,13 @@ export default function TransferenciasPage() {
                   <strong>{formatCurrency(user.checkingBalance - parseFloat(amount))}</strong>
                 </div>
               </div>
+              {error && (
+                <div className={styles.errorAlert} role="alert">
+                  <i className="fas fa-circle-exclamation" /> {error}
+                </div>
+              )}
               <div className={styles.confirmActions}>
-                <button className={styles.cancelBtn} onClick={() => setStep('form')} disabled={isLoading}>
+                <button className={styles.cancelBtn} onClick={() => { setError(null); setStep('form'); }} disabled={isLoading}>
                   <i className="fas fa-arrow-left" /> Editar
                 </button>
                 <button className={styles.confirmBtn} onClick={handleConfirm} disabled={isLoading}>
