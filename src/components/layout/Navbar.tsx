@@ -77,21 +77,11 @@ export const Navbar: React.FC = () => {
                     <div className={styles.pillDivider}></div>
 
                     <Link
-                        href="/login"
-                        onClick={close}
-                        className={cn(
-                            styles.pillLink,
-                            pathname === '/login' && styles.pillLinkActive
-                        )}
-                    >
-                        Ingresar
-                    </Link>
-                    <Link
-                        href="/registro"
+                        href="/demo"
                         onClick={close}
                         className={cn(styles.pillLink, styles.pillLinkCta)}
                     >
-                        Súmate como Cliente
+                        Probar Demo
                     </Link>
                 </div>
             </div>
