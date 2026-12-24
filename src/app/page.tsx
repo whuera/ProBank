@@ -17,7 +17,7 @@ export default function Home() {
             </h1>
             <p className={styles.description}>
               Experimenta una forma fluida, segura y elegante de gestionar tus finanzas.
-              Únete a miles de usuarios que confían en ProFinance para sus transacciones diarias.
+              Conoce cómo se vería tu banco digital, con detección de fraude en tiempo real.
             </p>
             <div className={styles.cta}>
               <Link href="/registro" className={`${button.button} ${button.primary} ${button.lg}`}>Abrir Cuenta</Link>
@@ -37,7 +37,7 @@ export default function Home() {
           <div className={`${styles.featureCard} glass`}>
             <div className={styles.icon}>🔒</div>
             <h3>Seguro por Diseño</h3>
-            <p>Encriptación de grado militar para todos tus datos financieros y transacciones.</p>
+            <p>Tus datos y transacciones, protegidos en cada paso.</p>
           </div>
           <div className={`${styles.featureCard} glass`}>
             <div className={styles.icon}>⚡</div>
