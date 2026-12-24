@@ -20,7 +20,7 @@ export default function Home() {
               Conoce cómo se vería tu banco digital, con detección de fraude en tiempo real.
             </p>
             <div className={styles.cta}>
-              <Link href="/registro" className={`${button.button} ${button.primary} ${button.lg}`}>Abrir Cuenta</Link>
+              <Link href="/demo" className={`${button.button} ${button.primary} ${button.lg}`}>Probar Demo</Link>
               <Link href="/#features" className={`${button.button} ${button.secondary} ${button.lg}`}>Saber Más</Link>
             </div>
           </div>
