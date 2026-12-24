@@ -126,10 +126,90 @@
     box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
 }
 
+.menuButton,
+.backdrop {
+    display: none;
+}
+
+/* Sin espacio para centrar el menú junto al logo: va a la derecha */
+@media (max-width: 1200px) {
+    .pillNav {
+        position: static;
+        transform: none;
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 960px) {
+    .pillLink {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+    }
+
+    .pillDivider {
+        margin: 0 2px;
+    }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
-    .pillNav {
+    .menuButton {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        color: #e2e8f0;
+        background: rgba(13, 17, 23, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    /* Una capa, y no un evento: los toques sobre el gráfico (iframe) no llegan a la página */
+    .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+    }
+
+    .navbar .pillNav {
         display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px;
+        background: #0d1117;
+        border-color: rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar .pillNavOpen {
+        display: flex;
+    }
+
+    .pillLink {
+        padding: 13px 16px;
+        font-size: 1rem;
+        border-radius: 10px;
+    }
+
+    .pillLinkCta {
+        text-align: center;
+    }
+
+    .pillDivider {
+        width: auto;
+        height: 1px;
+        margin: 4px 8px;
+    }
+
+    .container {
+        padding: 0 4px;
     }
 
     .navbar {

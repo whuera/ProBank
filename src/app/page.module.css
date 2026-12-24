@@ -133,6 +133,7 @@
   max-width: 1200px;
   margin: 6rem auto 4rem;
   padding: 0 2rem;
+  scroll-margin-top: 96px; /* el menú fijo no tapa el título */
 }
 
 .sectionTitle {
@@ -266,8 +267,23 @@
 }
 
 @media (max-width: 768px) {
+  .hero,
+  .features {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .heroGlassPanel {
+    padding: 2.5rem 1.5rem;
+  }
+
   .title {
-    font-size: 2.8rem;
+    font-size: clamp(2.2rem, 10vw, 2.8rem);
+  }
+
+  .cta {
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 
   .card {

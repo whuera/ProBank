@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
-import { Button } from '@/components/ui/Button';
+import button from '@/components/ui/Button.module.css';
 import { TradingWidget } from '@/components/ui/TradingWidget';
 import styles from './page.module.css';
 
@@ -19,8 +20,8 @@ export default function Home() {
               Únete a miles de usuarios que confían en ProFinance para sus transacciones diarias.
             </p>
             <div className={styles.cta}>
-              <Button size="lg">Abrir Cuenta</Button>
-              <Button variant="secondary" size="lg">Saber Más</Button>
+              <Link href="/registro" className={`${button.button} ${button.primary} ${button.lg}`}>Abrir Cuenta</Link>
+              <Link href="/#features" className={`${button.button} ${button.secondary} ${button.lg}`}>Saber Más</Link>
             </div>
           </div>
         </div>
